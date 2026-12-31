@@ -367,6 +367,11 @@ $('novo').onclick=()=>{
 if(!window.claude){
   $('disc').hidden=false;
   try{$('hook').value=localStorage.getItem('hook')||'';$('forum').checked=localStorage.getItem('forum')!=='0'}catch(e){}
+  const doLink=()=>{const h=location.hash.slice(1);
+    if(!/^https:\/\/((ptb|canary)\.)?discord(app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(h))return;
+    $('hook').value=h;try{localStorage.setItem('hook',h)}catch(e){}
+    history.replaceState(null,'',location.pathname+location.search)};
+  doLink();addEventListener('hashchange',doLink);
   const dsay=(t,bad)=>{$('dmsg').textContent=t;$('dmsg').style.color=bad?'var(--bad)':''};
   const post=async(url,payload,files)=>{
     for(let n=0;n<4;n++){
